@@ -1,0 +1,50 @@
+[
+  {
+    "student_id": "SV2026001",
+    "full_name": "Nguyễn Văn An",
+    "major": "Công nghệ thông tin",
+    "tuition_fee": 15000000,
+    "email": "an.nv2026001@sis.hust.edu.vn",
+    "force_fail": false
+  },
+  {
+    "student_id": "SV2026002",
+    "full_name": "Trần Thị Bình",
+    "major": "Khoa học máy tính",
+    "tuition_fee": 16000000,
+    "email": "binh.tt2026002@sis.hust.edu.vn",
+    "force_fail": false
+  },
+  {
+    "student_id": "SV2026003",
+    "full_name": "Lê Hoàng Cường",
+    "major": "Hệ thống thông tin",
+    "tuition_fee": 15500000,
+    "email": "cuong.lh2026003@sis.hust.edu.vn",
+    "force_fail": true
+  },
+  {
+    "student_id": "SV2026004",
+    "full_name": "Phạm Minh Đức",
+    "major": "An toàn thông tin",
+    "tuition_fee": 15000000,
+    "email": "duc.pm2026004@sis.hust.edu.vn",
+    "force_fail": false
+  },
+  {
+    "student_id": "SV2026005",
+    "full_name": "Hoàng Thị Em",
+    "major": "Kỹ thuật phần mềm",
+    "tuition_fee": 17000000,
+    "email": "em.ht2026005@sis.hust.edu.vn",
+    "force_fail": false
+  },
+  {
+    "student_id": "SV2026006",
+    "full_name": "Vũ Quốc Phong",
+    "major": "Tích hợp hệ thống",
+    "tuition_fee": 16500000,
+    "email": "phong.vq2026006@sis.hust.edu.vn",
+    "force_fail": false
+  }
+]
