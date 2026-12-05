@@ -6,8 +6,7 @@ import time
 # Thêm thư mục gốc vào PYTHONPATH để import module common
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from common.config import get_rabbitmq_connection, FANOUT_EXCHANGE_NAME
-import pika
+from common.config import get_rabbitmq_connection, get_logger, FANOUT_EXCHANGE_NAME
 
 # Định nghĩa hành động nghiệp vụ mặc định cho các dịch vụ
 SERVICE_ACTIONS = {
@@ -17,6 +16,7 @@ SERVICE_ACTIONS = {
     "Audit": "Ghi nhật ký kiểm toán hệ thống (Audit Log)"
 }
 
+
 def main():
     if len(sys.argv) < 2:
         print("Cú pháp: python subscriber.py <ServiceName> [QueueName]")
@@ -25,6 +25,7 @@ def main():
 
     service_name = sys.argv[1]
     queue_name = sys.argv[2] if len(sys.argv) > 2 else f"q.pubsub.{service_name.lower()}"
+    log = get_logger(f"sub-{service_name}")
 
     print("=" * 70)
     print(f" [SCENARIO 2 - PUB/SUB] SUBSCRIBER: {service_name.upper()}")
@@ -52,22 +53,28 @@ def main():
     action_desc = SERVICE_ACTIONS.get(service_name, "Xử lý nghiệp vụ chung")
 
     def callback(ch, method, properties, body):
+        # Message hỏng: không xử lý lại được, bỏ qua (queue pub/sub không cấu hình DLQ)
         try:
             payload = json.loads(body.decode('utf-8'))
-            event_id = payload.get("event_id")
-            student = payload.get("data", {})
-            student_id = student.get("student_id")
-            full_name = student.get("full_name")
+            event_id = payload["event_id"]
+            student = payload["data"]
+            student_id = student["student_id"]
+        except (ValueError, KeyError, TypeError):
+            log.info("service=%s | event=? | student=? | action=DROP | reason=invalid_message", service_name)
+            ch.basic_nack(delivery_tag=method.delivery_tag, requeue=False)
+            return
 
-            print(f"\n[{service_name}] [<--] Received event_id={event_id} | Student: {student_id} - {full_name}")
-            print(f"[{service_name}] [...] Thực hiện nghiệp vụ: {action_desc}")
+        try:
+            log.info("service=%s | event=%s | student=%s | action=RECEIVED | task=%s",
+                     service_name, event_id, student_id, action_desc)
             time.sleep(0.8)
 
-            print(f"[{service_name}] [ACK] Hoàn thành xử lý | event_id={event_id} | Queue: {queue_name}")
+            log.info("service=%s | event=%s | student=%s | action=ACK", service_name, event_id, student_id)
             ch.basic_ack(delivery_tag=method.delivery_tag)
 
         except Exception as e:
-            print(f"[{service_name}] [ERROR] Lỗi khi xử lý message: {e}")
+            log.info("service=%s | event=%s | student=%s | action=NACK_REQUEUE | reason=%s",
+                     service_name, event_id, student_id, e)
             ch.basic_nack(delivery_tag=method.delivery_tag, requeue=True)
 
     channel.basic_consume(
@@ -84,6 +91,7 @@ def main():
         channel.stop_consuming()
     finally:
         connection.close()
+
 
 if __name__ == "__main__":
     main()

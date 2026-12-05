@@ -5,8 +5,9 @@ import json
 # Thêm thư mục gốc vào PYTHONPATH để import module common
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from common.config import get_rabbitmq_connection, WORK_QUEUE_NAME, load_mock_students, create_student_enrolled_event
+from common.config import get_rabbitmq_connection, declare_work_queue, WORK_QUEUE_NAME, load_mock_students, create_student_enrolled_event
 import pika
+
 
 def main():
     print("=" * 70)
@@ -16,8 +17,8 @@ def main():
     connection = get_rabbitmq_connection()
     channel = connection.channel()
 
-    # Khai báo queue bền vững (durable=True)
-    channel.queue_declare(queue=WORK_QUEUE_NAME, durable=True)
+    # Khai báo queue bền vững kèm dead-letter queue
+    declare_work_queue(channel)
 
     students = load_mock_students()
     print(f"[*] Đã tải {len(students)} sinh viên từ mock data.")

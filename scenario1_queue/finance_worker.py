@@ -6,14 +6,16 @@ import time
 # Thêm thư mục gốc vào PYTHONPATH để import module common
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from common.config import get_rabbitmq_connection, WORK_QUEUE_NAME
-import pika
+from common.config import get_rabbitmq_connection, declare_work_queue, get_logger, WORK_QUEUE_NAME
 
-# Lưu danh sách các event_id đã từng bị nack (fail lần đầu) để xử lý thành công ở lần requeue
-FAILED_ATTEMPTS = set()
+# Thời gian giả lập xử lý nghiệp vụ (giây). Tăng lên khi demo "worker chết giữa chừng":
+#   PowerShell: $env:PROCESS_SECONDS=8
+PROCESS_SECONDS = float(os.environ.get("PROCESS_SECONDS", "1.5"))
+
 
 def main():
     worker_name = sys.argv[1] if len(sys.argv) > 1 else "Worker-1"
+    log = get_logger(worker_name)
 
     print("=" * 70)
     print(f" [SCENARIO 1 - WORK QUEUE] FINANCE WORKER: {worker_name}")
@@ -22,48 +24,50 @@ def main():
     connection = get_rabbitmq_connection()
     channel = connection.channel()
 
-    # Đảm bảo queue đã tồn tại
-    channel.queue_declare(queue=WORK_QUEUE_NAME, durable=True)
+    # Khai báo work queue kèm dead-letter queue (giống publisher)
+    declare_work_queue(channel)
 
-    # Phân phối công bằng: Mỗi worker chỉ nhận tối đa 1 message tại một thời điểm
+    # Phân phối công bằng: mỗi worker chỉ nhận tối đa 1 message chưa ACK
     channel.basic_qos(prefetch_count=1)
 
     def callback(ch, method, properties, body):
+        # 1. Message hỏng (không phải JSON, thiếu trường bắt buộc):
+        #    xử lý lại bao nhiêu lần cũng lỗi -> requeue=False để RabbitMQ chuyển sang DLQ.
         try:
-            payload = json.loads(body.decode('utf-8'))
-            event_id = payload.get("event_id")
-            student = payload.get("data", {})
-            student_id = student.get("student_id")
-            full_name = student.get("full_name")
-            tuition_fee = student.get("tuition_fee", 0)
-            force_fail = student.get("force_fail", False)
+            payload = json.loads(body.decode("utf-8"))
+            event_id = payload["event_id"]
+            student = payload["data"]
+            student_id = student["student_id"]
+        except (ValueError, KeyError, TypeError):
+            log.info("worker=%s | event=? | student=? | action=DLQ | reason=invalid_message", worker_name)
+            ch.basic_nack(delivery_tag=method.delivery_tag, requeue=False)
+            return
 
-            print(f"\n[{worker_name}] [<--] Received event_id={event_id} | Student: {student_id} - {full_name}")
+        log.info("worker=%s | event=%s | student=%s | action=RECEIVED | redelivered=%s",
+                 worker_name, event_id, student_id, method.redelivered)
 
-            # Mô phỏng kiểm tra điều kiện ngoại lệ (force_fail = True ở lần xử lý đầu tiên)
-            if force_fail and event_id not in FAILED_ATTEMPTS:
-                FAILED_ATTEMPTS.add(event_id)
-                print(f"[{worker_name}] [EXCEPT] Gặp ngoại lệ khi xử lý SV {student_id} (force_fail=True)!")
-                print(f"[{worker_name}] [EXCEPT] Thực hiện basic_nack(requeue=True) để đẩy tin nhắn trở lại queue...")
+        try:
+            # 2. Lỗi tạm thời giả lập: chỉ lỗi ở lần giao đầu tiên.
+            #    RabbitMQ tự gắn redelivered=True khi giao lại, nên worker nào nhận lại cũng xử lý được.
+            if student.get("force_fail") and not method.redelivered:
                 time.sleep(1)
-                # Đẩy tin nhắn trở lại queue để worker khác hoặc chính worker này nhận lại
+                log.info("worker=%s | event=%s | student=%s | action=NACK_REQUEUE | reason=force_fail",
+                         worker_name, event_id, student_id)
                 ch.basic_nack(delivery_tag=method.delivery_tag, requeue=True)
                 return
 
-            # Mô phỏng thời gian xử lý nghiệp vụ tài chính
-            print(f"[{worker_name}] [...] Đang tính toán công nợ và khởi tạo hóa đơn học phí...")
-            time.sleep(1.5)
-
-            retry_note = " (Sau khi Requeue thành công)" if force_fail else ""
-            print(f"[{worker_name}] [SUCCESS] Đã tạo hóa đơn {tuition_fee:,} VNĐ cho SV {student_id} ({full_name}){retry_note}")
-            print(f"[{worker_name}] [ACK] Gọi basic_ack | event_id={event_id}")
+            # 3. Xử lý bình thường
+            time.sleep(PROCESS_SECONDS)
+            tuition_fee = student.get("tuition_fee", 0)
+            log.info("worker=%s | event=%s | student=%s | action=ACK | invoice=%s",
+                     worker_name, event_id, student_id, f"{tuition_fee:,}")
             ch.basic_ack(delivery_tag=method.delivery_tag)
 
-        except Exception as e:
-            print(f"[{worker_name}] [ERROR] Lỗi hệ thống ngoài dự kiến: {e}")
+        except Exception as e:  # lỗi ngoài dự kiến, coi là tạm thời -> requeue
+            log.info("worker=%s | event=%s | student=%s | action=NACK_REQUEUE | reason=%s",
+                     worker_name, event_id, student_id, e)
             ch.basic_nack(delivery_tag=method.delivery_tag, requeue=True)
 
-    # Đăng ký nhận tin nhắn với auto_ack=False
     channel.basic_consume(
         queue=WORK_QUEUE_NAME,
         on_message_callback=callback,
@@ -78,6 +82,7 @@ def main():
         channel.stop_consuming()
     finally:
         connection.close()
+
 
 if __name__ == "__main__":
     main()
