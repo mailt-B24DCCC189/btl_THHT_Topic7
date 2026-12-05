@@ -1,0 +1,2 @@
+2026-12-05 22:55:06,419 | worker=Worker-C | event=? | student=? | action=DLQ | reason=invalid_message
+2026-12-05 22:55:06,421 | worker=Worker-C | event=? | student=? | action=DLQ | reason=invalid_message

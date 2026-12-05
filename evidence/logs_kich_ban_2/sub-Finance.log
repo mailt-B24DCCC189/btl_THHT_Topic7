@@ -1,0 +1,14 @@
+2026-12-05 22:50:00,918 | service=Finance | event=b5d55334-80d3-4167-8d7f-e2a6bb15b002 | student=SV2026001 | action=RECEIVED | task=Tạo tài khoản công nợ & hóa đơn học phí
+2026-12-05 22:50:01,719 | service=Finance | event=b5d55334-80d3-4167-8d7f-e2a6bb15b002 | student=SV2026001 | action=ACK
+2026-12-05 22:50:01,721 | service=Finance | event=282fc4a8-b05e-4df6-8c41-d7f3f86506bc | student=SV2026002 | action=RECEIVED | task=Tạo tài khoản công nợ & hóa đơn học phí
+2026-12-05 22:50:02,521 | service=Finance | event=282fc4a8-b05e-4df6-8c41-d7f3f86506bc | student=SV2026002 | action=ACK
+2026-12-05 22:50:02,528 | service=Finance | event=41002b6a-dbef-4364-b0d0-916f09d0a3ee | student=SV2026003 | action=RECEIVED | task=Tạo tài khoản công nợ & hóa đơn học phí
+2026-12-05 22:50:03,332 | service=Finance | event=41002b6a-dbef-4364-b0d0-916f09d0a3ee | student=SV2026003 | action=ACK
+2026-12-05 22:50:03,338 | service=Finance | event=43c05c4e-763f-4e29-bf91-0940022f046e | student=SV2026004 | action=RECEIVED | task=Tạo tài khoản công nợ & hóa đơn học phí
+2026-12-05 22:50:04,140 | service=Finance | event=43c05c4e-763f-4e29-bf91-0940022f046e | student=SV2026004 | action=ACK
+2026-12-05 22:50:04,146 | service=Finance | event=5f0f0d7e-0a62-4986-8392-1083bad223bb | student=SV2026005 | action=RECEIVED | task=Tạo tài khoản công nợ & hóa đơn học phí
+2026-12-05 22:50:04,947 | service=Finance | event=5f0f0d7e-0a62-4986-8392-1083bad223bb | student=SV2026005 | action=ACK
+2026-12-05 22:50:04,952 | service=Finance | event=cc77d63c-1c8a-4aec-8af9-72170317e65c | student=SV2026006 | action=RECEIVED | task=Tạo tài khoản công nợ & hóa đơn học phí
+2026-12-05 22:50:05,754 | service=Finance | event=cc77d63c-1c8a-4aec-8af9-72170317e65c | student=SV2026006 | action=ACK
+2026-12-05 22:50:17,922 | service=Finance | event=034e3014-0182-4c69-907e-0186f7a89df6 | student=SV2026007 | action=RECEIVED | task=Tạo tài khoản công nợ & hóa đơn học phí
+2026-12-05 22:50:18,723 | service=Finance | event=034e3014-0182-4c69-907e-0186f7a89df6 | student=SV2026007 | action=ACK

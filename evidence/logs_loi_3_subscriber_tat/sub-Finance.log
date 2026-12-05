@@ -1,0 +1,12 @@
+2026-12-05 22:55:46,449 | service=Finance | event=810a5900-ccc3-41e8-a773-7a93062358de | student=SV2026001 | action=RECEIVED | task=Tạo tài khoản công nợ & hóa đơn học phí
+2026-12-05 22:55:47,251 | service=Finance | event=810a5900-ccc3-41e8-a773-7a93062358de | student=SV2026001 | action=ACK
+2026-12-05 22:55:47,254 | service=Finance | event=2fa8e715-470b-450b-8498-b7126d286764 | student=SV2026002 | action=RECEIVED | task=Tạo tài khoản công nợ & hóa đơn học phí
+2026-12-05 22:55:48,055 | service=Finance | event=2fa8e715-470b-450b-8498-b7126d286764 | student=SV2026002 | action=ACK
+2026-12-05 22:55:48,058 | service=Finance | event=6cc9fbe5-dd49-45f1-9401-e2e4f4cb5697 | student=SV2026003 | action=RECEIVED | task=Tạo tài khoản công nợ & hóa đơn học phí
+2026-12-05 22:55:48,861 | service=Finance | event=6cc9fbe5-dd49-45f1-9401-e2e4f4cb5697 | student=SV2026003 | action=ACK
+2026-12-05 22:55:48,864 | service=Finance | event=6111d648-d767-4f57-92f5-80b401577f75 | student=SV2026004 | action=RECEIVED | task=Tạo tài khoản công nợ & hóa đơn học phí
+2026-12-05 22:55:49,666 | service=Finance | event=6111d648-d767-4f57-92f5-80b401577f75 | student=SV2026004 | action=ACK
+2026-12-05 22:55:49,669 | service=Finance | event=0fd8add9-61cf-4348-b0d4-27880e7c186a | student=SV2026005 | action=RECEIVED | task=Tạo tài khoản công nợ & hóa đơn học phí
+2026-12-05 22:55:50,471 | service=Finance | event=0fd8add9-61cf-4348-b0d4-27880e7c186a | student=SV2026005 | action=ACK
+2026-12-05 22:55:50,474 | service=Finance | event=13d8931a-9128-4d58-85b3-304c00066e7c | student=SV2026006 | action=RECEIVED | task=Tạo tài khoản công nợ & hóa đơn học phí
+2026-12-05 22:55:51,276 | service=Finance | event=13d8931a-9128-4d58-85b3-304c00066e7c | student=SV2026006 | action=ACK

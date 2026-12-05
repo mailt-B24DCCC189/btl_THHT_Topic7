@@ -1,0 +1,14 @@
+2026-12-05 22:54:21,553 | worker=Worker-B | event=31d7c6d0-ee24-437b-b245-15de1148ace1 | student=SV2026001 | action=RECEIVED | redelivered=True
+2026-12-05 22:54:23,053 | worker=Worker-B | event=31d7c6d0-ee24-437b-b245-15de1148ace1 | student=SV2026001 | action=ACK | invoice=15,000,000
+2026-12-05 22:54:23,057 | worker=Worker-B | event=e0c73224-5647-4cbd-b621-809d852a0dd0 | student=SV2026002 | action=RECEIVED | redelivered=False
+2026-12-05 22:54:24,559 | worker=Worker-B | event=e0c73224-5647-4cbd-b621-809d852a0dd0 | student=SV2026002 | action=ACK | invoice=16,000,000
+2026-12-05 22:54:24,562 | worker=Worker-B | event=f70340bc-eca6-4c15-9feb-f967c0ab198e | student=SV2026003 | action=RECEIVED | redelivered=False
+2026-12-05 22:54:25,566 | worker=Worker-B | event=f70340bc-eca6-4c15-9feb-f967c0ab198e | student=SV2026003 | action=NACK_REQUEUE | reason=force_fail
+2026-12-05 22:54:25,568 | worker=Worker-B | event=f70340bc-eca6-4c15-9feb-f967c0ab198e | student=SV2026003 | action=RECEIVED | redelivered=True
+2026-12-05 22:54:27,069 | worker=Worker-B | event=f70340bc-eca6-4c15-9feb-f967c0ab198e | student=SV2026003 | action=ACK | invoice=15,500,000
+2026-12-05 22:54:27,072 | worker=Worker-B | event=9ed67df1-4cbf-4c98-836a-365db23198ae | student=SV2026004 | action=RECEIVED | redelivered=False
+2026-12-05 22:54:28,574 | worker=Worker-B | event=9ed67df1-4cbf-4c98-836a-365db23198ae | student=SV2026004 | action=ACK | invoice=15,000,000
+2026-12-05 22:54:28,575 | worker=Worker-B | event=0c3a3027-dcbf-48c0-93e1-f5b6fb216ddc | student=SV2026005 | action=RECEIVED | redelivered=False
+2026-12-05 22:54:30,076 | worker=Worker-B | event=0c3a3027-dcbf-48c0-93e1-f5b6fb216ddc | student=SV2026005 | action=ACK | invoice=17,000,000
+2026-12-05 22:54:30,077 | worker=Worker-B | event=82d51ac1-90ab-4f6e-9529-d955489f951d | student=SV2026006 | action=RECEIVED | redelivered=False
+2026-12-05 22:54:31,577 | worker=Worker-B | event=82d51ac1-90ab-4f6e-9529-d955489f951d | student=SV2026006 | action=ACK | invoice=16,500,000

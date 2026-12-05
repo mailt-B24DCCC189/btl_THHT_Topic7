@@ -29,7 +29,7 @@ def main():
         "full_name": "Trịnh Văn Giang",
         "major": "Khoa học dữ liệu",
         "tuition_fee": 18000000,
-        "email": "giang.tv2026007@sis.hust.edu.vn",
+        "email": "giang.tv2026007@example.edu.vn",
         "force_fail": False
     }
 
